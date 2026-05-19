@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIEGO 作業報告書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0ede8;
+    --surface: #ffffff;
+    --surface2: #f7f5f2;
+    --border: #ddd9d2;
+    --accent: #1a4a6b;
+    --accent2: #e85d26;
+    --text: #1c1a18;
+    --text2: #6b6560;
+    --text3: #9e9890;
+    --green: #2d7a4f;
+    --red: #c0392b;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    background: var(--accent);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(26,74,107,0.3);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 16px 0;
+    margin-right: 32px;
+    white-space: nowrap;
+  }
+
+  .nav-logo span {
+    color: var(--accent2);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    flex: 1;
+  }
+
+  .nav-tab {
+    padding: 18px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover { color: white; background: rgba(255,255,255,0.05); }
+  .nav-tab.active {
+    color: white;
+    border-bottom-color: var(--accent2);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-header-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .card-header h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text2);
+    text-transform: uppercase;
+  }
+
+  .card-body { padding: 20px; }
+
+  /* ===== FORM ELEMENTS ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .form-grid.full { grid-template-columns: 1fr; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.span2 { grid-column: span 2; }
+  .form-group.span3 { grid-column: span 3; }
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  input, select, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(26,74,107,0.1);
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ===== CHECKLIST ===== */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--surface);
+  }
+
+  .check-item:hover { border-color: var(--accent); background: #f0f5fa; }
+
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-item span {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text);
+  }
+
+  .check-item.checked {
+    border-color: var(--green);
+    background: #f0faf4;
+  }
+
+  /* ===== STATUS BADGE ===== */
+  .status-select-wrap { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .status-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--surface);
+    font-family: inherit;
+  }
+
+  .status-btn:hover { border-color: var(--accent); }
+  .status-btn.sel-complete { border-color: var(--green); background: #f0faf4; color: var(--green); }
+  .status-btn.sel-partial { border-color: #e67e22; background: #fef9f0; color: #e67e22; }
+  .status-btn.sel-followup { border-color: var(--red); background: #fdf0ef; color: var(--red); }
+  .status-btn.sel-estimate { border-color: var(--accent); background: #f0f5fa; color: var(--accent); }
+
+  /* ===== PHOTO UPLOAD ===== */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .photo-slot {
+    aspect-ratio: 1;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.15s;
+    background: var(--surface2);
+  }
+
+  .photo-slot:hover { border-color: var(--accent); background: #f0f5fa; }
+  .photo-slot .ph-icon { font-size: 24px; color: var(--text3); }
+  .photo-slot .ph-label { font-size: 10px; color: var(--text3); margin-top: 4px; font-weight: 500; }
+  .photo-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-slot .ph-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-slot:hover .ph-remove { display: flex; }
+
+  .photo-label-input {
+    margin-top: 6px;
+    font-size: 11px;
+    padding: 4px 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    width: 100%;
+  }
+
+  /* ===== PARTS TABLE ===== */
+  .parts-table { width: 100%; border-collapse: collapse; }
+  .parts-table th {
+    background: var(--surface2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .parts-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .parts-table input {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .btn-add-row {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    color: var(--text2);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    width: 100%;
+  }
+
+  .btn-add-row:hover { border-color: var(--accent); color: var(--accent); background: #f0f5fa; }
+
+  .btn-del-row {
+    background: transparent;
+    border: none;
+    color: var(--text3);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.15s;
+  }
+
+  .btn-del-row:hover { color: var(--red); }
+
+  /* ===== BUTTONS ===== */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    border: none;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #153d5a; box-shadow: 0 4px 12px rgba(26,74,107,0.3); }
+
+  .btn-secondary { background: var(--surface2); color: var(--text2); border: 1.5px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); }
+
+  .btn-danger { background: var(--red); color: white; }
+  .btn-danger:hover { background: #a93226; }
+
+  .btn-orange { background: var(--accent2); color: white; }
+  .btn-orange:hover { background: #c94f1e; }
+
+  .btn-sm { padding: 7px 16px; font-size: 12px; }
+
+  /* ===== HISTORY PAGE ===== */
+  .history-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .history-toolbar input, .history-toolbar select {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .history-count {
+    font-size: 13px;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+
+  .report-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  .report-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+
+  .report-card-main { min-width: 0; }
+
+  .report-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .report-card-meta {
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .badge-complete { background: #e8f7ef; color: var(--green); }
+  .badge-partial { background: #fef3e2; color: #e67e22; }
+  .badge-followup { background: #fde8e7; color: var(--red); }
+  .badge-estimate { background: #e8f0f7; color: var(--accent); }
+
+  /* ===== MODAL ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 16px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    margin: auto;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background: var(--accent);
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h2 { font-size: 16px; font-weight: 700; }
+  .modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+  .modal-body { padding: 24px; }
+
+  /* ===== PRINT STYLES ===== */
+  .print-header {
+    display: none;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .print-logo { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .print-logo span { color: var(--accent2); }
+  .print-subtitle { font-size: 12px; color: var(--text2); }
+
+  @media print {
+    nav, .btn-row, .btn-add-row, .btn-del-row, .nav-tab, #page-new .card-header-icon { display: none !important; }
+    .print-header { display: block !important; }
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 12px; }
+    .page { display: block !important; }
+    #page-history, #page-customer { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    .photo-slot .ph-remove { display: none !important; }
+  }
+
+  /* ===== CUSTOMER PAGE ===== */
+  .customer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .customer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: var(--shadow);
+  }
+
+  .customer-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+
+  .customer-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .customer-card-info {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+
+  .customer-card-count {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+  }
+
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-title { font-size: 16px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+  .empty-sub { font-size: 13px; }
+
+  /* ===== PAGE TITLE ===== */
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .page-sub {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 24px;
+  }
+
+  /* ===== DETAIL VIEW ===== */
+  .detail-row {
+    display: flex;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    min-width: 130px;
+    padding-top: 1px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    color: var(--text);
+    flex: 1;
+    word-break: break-word;
+  }
+
+  .detail-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .detail-photos img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .detail-photo-wrap { text-align: center; }
+  .detail-photo-label { font-size: 10px; color: var(--text3); margin-top: 4px; }
+
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid.three { grid-template-columns: 1fr; }
+    .form-group.span2, .form-group.span3 { grid-column: span 1; }
+    .checklist { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-tabs { overflow-x: auto; }
+    .nav-logo { font-size: 14px; margin-right: 16px; }
+    .detail-photos { grid-template-columns: repeat(2, 1fr); }
+    .customer-grid { grid-template-columns: 1fr; }
+    .detail-row { flex-direction: column; gap: 2px; }
+    .detail-label { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">DIEGO <span>■</span></div>
+    <div class="nav-tabs">
+      <div class="nav-tab active" onclick="showPage('new')">＋ 新規報告書</div>
+      <div class="nav-tab" onclick="showPage('history')">📋 履歴一覧</div>
+      <div class="nav-tab" onclick="showPage('customer')">🏢 顧客管理</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================== PAGE: NEW REPORT ======================== -->
+<div id="page-new" class="page active">
+<div class="container">
+
+  <div class="print-header">
+    <div class="print-logo">合同会社DIEGO <span>作業報告書</span></div>
+    <div class="print-subtitle">〒 静岡県 西部エリア・愛知県対応　｜　業務用エアコン・EcoCute 保守・修繕・交換</div>
+  </div>
+
+  <p class="page-title">作業報告書 作成</p>
+  <p class="page-sub">現場で入力して保存・印刷できます</p>
+
+  <!-- 1. 基本情報 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">①</div>
+      <h3>基本情報</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-grid three">
+        <div class="form-group">
+          <label>作業日</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="form-group">
+          <label>作業開始時刻</label>
+          <input type="time" id="f-start">
+        </div>
+        <div class="form-group">
+          <label>作業終了時刻</label>
+          <input type="time" id="f-end">
+        </div>
+        <div class="form-group span2">
+          <label>現場住所・場所</label>
+          <input type="text" id="f-address" placeholder="例：浜松市中区〇〇町1-2-3 ○○ビル 3F">
+        </div>
+        <div class="form-group">
+          <label>担当者（自社）</label>
+          <input type="text" id="f-staff" placeholder="例：西原">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 顧客情報 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">②</div>
+      <h3>顧客情報</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>顧客名（法人・施設名）</label>
+          <input type="text" id="f-client" placeholder="例：株式会社〇〇 / △△ホテル">
+        </div>
+        <div class="form-group">
+          <label>ご担当者名</label>
+          <input type="text" id="f-contact" placeholder="例：田中様">
+        </div>
+        <div class="form-group">
+          <label>電話番号</label>
+          <input type="tel" id="f-phone" placeholder="例：053-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label>施設種別</label>
+          <select id="f-facility">
+            <option value="">選択してください</option>
+            <option>ビジネスホテル</option>
+            <option>旅館・料亭</option>
+            <option>レジャーホテル</option>
+            <option>高齢者施設・老人ホーム</option>
+            <option>飲食店</option>
+            <option>オフィスビル</option>
+            <option>医療施設</option>
+            <option>工場・倉庫</option>
+            <option>店舗・商業施設</option>
+            <option>その他</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 機器情報 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">③</div>
+      <h3>機器情報</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>機器種別</label>
+          <select id="f-equip-type">
+            <option value="">選択してください</option>
+            <option>業務用エアコン（天吊り）</option>
+            <option>業務用エアコン（壁掛け）</option>
+            <option>業務用エアコン（天井カセット）</option>
+            <option>業務用エアコン（床置き）</option>
+            <option>業務用エアコン（ビル用マルチ）</option>
+            <option>EcoCute（エコキュート）</option>
+            <option>給湯設備</option>
+            <option>換気設備</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>メーカー</label>
+          <select id="f-maker">
+            <option value="">選択してください</option>
+            <option>ダイキン工業</option>
+            <option>三菱電機</option>
+            <option>日立</option>
+            <option>東芝</option>
+            <option>パナソニック</option>
+            <option>富士通ゼネラル</option>
+            <option>コロナ</option>
+            <option>三菱重工</option>
+            <option>シャープ</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>型番</label>
+          <input type="text" id="f-model" placeholder="例：FDUA140DA">
+        </div>
+        <div class="form-group">
+          <label>製造年 / 設置年</label>
+          <input type="text" id="f-year" placeholder="例：2015年製 / 2016年設置">
+        </div>
+        <div class="form-group">
+          <label>設置場所（フロア・室名）</label>
+          <input type="text" id="f-location" placeholder="例：2F 宴会場、機械室">
+        </div>
+        <div class="form-group">
+          <label>台数</label>
+          <input type="number" id="f-units" min="1" placeholder="例：3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 作業内容 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">④</div>
+      <h3>作業内容・確認項目</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-group" style="margin-bottom:16px">
+        <label>作業種別</label>
+        <select id="f-work-type">
+          <option value="">選択してください</option>
+          <option>定期点検・保守</option>
+          <option>清掃（フィルター・熱交換器）</option>
+          <option>修繕・修理</option>
+          <option>部品交換</option>
+          <option>交換設置工事</option>
+          <option>試運転・調整</option>
+          <option>緊急対応</option>
+          <option>現地調査・見積もり</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>確認・実施項目</label>
+        <div class="checklist" id="checklist">
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>フィルター清掃</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>熱交換器清掃</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>ドレンパン・ドレン管清掃</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>ファン・モーター点検</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>冷媒圧力確認</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>電気系統点検</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>リモコン・操作確認</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>試運転・動作確認</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>異音・振動確認</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>配管・断熱材確認</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>室外機点検</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this)">
+            <input type="checkbox"> <span>給湯温度確認</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>作業詳細・特記事項</label>
+        <textarea id="f-detail" rows="4" placeholder="症状、診断内容、実施した作業の詳細を記入してください"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 使用部品 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">⑤</div>
+      <h3>使用部品・材料</h3>
+    </div>
+    <div class="card-body">
+      <table class="parts-table" id="parts-table">
+        <thead>
+          <tr>
+            <th style="width:40%">品名</th>
+            <th style="width:20%">型番・品番</th>
+            <th style="width:12%">数量</th>
+            <th style="width:18%">単価（円）</th>
+            <th style="width:10%"></th>
+          </tr>
+        </thead>
+        <tbody id="parts-body">
+          <tr>
+            <td><input type="text" placeholder="例：エアフィルター"></td>
+            <td><input type="text" placeholder="型番"></td>
+            <td><input type="number" min="1" value="1" style="text-align:center"></td>
+            <td><input type="number" min="0" placeholder="0"></td>
+            <td><button class="btn-del-row" onclick="delRow(this)">✕</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="btn-add-row" onclick="addRow()">＋ 行を追加</button>
+    </div>
+  </div>
+
+  <!-- 6. 作業結果 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">⑥</div>
+      <h3>作業結果・次回推奨作業</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-group" style="margin-bottom:16px">
+        <label>作業ステータス</label>
+        <div class="status-select-wrap">
+          <button class="status-btn" onclick="setStatus('complete', this)">✅ 完了</button>
+          <button class="status-btn" onclick="setStatus('partial', this)">⚠️ 一部完了</button>
+          <button class="status-btn" onclick="setStatus('followup', this)">🔧 要再訪</button>
+          <button class="status-btn" onclick="setStatus('estimate', this)">📋 見積もり提出予定</button>
+        </div>
+        <input type="hidden" id="f-status" value="">
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>次回点検推奨時期</label>
+          <input type="text" id="f-next" placeholder="例：2025年9月頃、半年後">
+        </div>
+        <div class="form-group">
+          <label>次回推奨作業内容</label>
+          <input type="text" id="f-next-work" placeholder="例：熱交換器洗浄、冷媒点検">
+        </div>
+        <div class="form-group span2">
+          <label>お客様への申し送り・コメント</label>
+          <textarea id="f-comment" rows="3" placeholder="お客様にお伝えしたいこと、注意点など"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 写真 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">⑦</div>
+      <h3>現場写真（最大8枚）</h3>
+    </div>
+    <div class="card-body">
+      <div class="photo-grid" id="photo-grid">
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearForm()">🗑 クリア</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨 印刷</button>
+    <button class="btn btn-primary" onclick="saveReport()">💾 保存</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ======================== PAGE: HISTORY ======================== -->
+<div id="page-history" class="page">
+<div class="container">
+  <p class="page-title">作業履歴一覧</p>
+  <p class="page-sub">保存された報告書を検索・確認できます</p>
+
+  <div class="history-toolbar">
+    <input type="text" id="search-text" placeholder="🔍 顧客名・住所・内容で検索..." oninput="renderHistory()">
+    <select id="search-status" onchange="renderHistory()" style="max-width:160px">
+      <option value="">すべてのステータス</option>
+      <option value="complete">完了</option>
+      <option value="partial">一部完了</option>
+      <option value="followup">要再訪</option>
+      <option value="estimate">見積もり提出予定</option>
+    </select>
+    <span class="history-count" id="history-count"></span>
+  </div>
+
+  <div id="history-list"></div>
+</div>
+</div>
+
+<!-- ======================== PAGE: CUSTOMER ======================== -->
+<div id="page-customer" class="page">
+<div class="container">
+  <p class="page-title">顧客管理</p>
+  <p class="page-sub">顧客ごとの機器情報・作業履歴をまとめて確認</p>
+  <div id="customer-grid-wrap"></div>
+</div>
+</div>
+
+<!-- ======================== MODAL: DETAIL ======================== -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">作業報告書 詳細</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-sm btn-orange" onclick="printModal()" style="border:none">🖨 印刷</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteReport()" style="border:none">🗑 削除</button>
+        <button class="modal-close" onclick="document.getElementById('modal-backdrop').classList.remove('open')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+let reports = JSON.parse(localStorage.getItem('diego_reports') || '[]');
+let currentModalId = null;
+let statusMap = {
+  complete: { label: '完了', cls: 'badge-complete' },
+  partial: { label: '一部完了', cls: 'badge-partial' },
+  followup: { label: '要再訪', cls: 'badge-followup' },
+  estimate: { label: '見積もり提出予定', cls: 'badge-estimate' }
+};
+
+// ===== PHOTO SLOTS =====
+const photoData = {};
+function initPhotoGrid() {
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.dataset.idx = i;
+    slot.innerHTML = `
+      <span class="ph-icon">📷</span>
+      <span class="ph-label">写真 ${i+1}</span>
+      <button class="ph-remove" onclick="removePhoto(${i},event)">✕</button>
+      <input type="file" accept="image/*" style="display:none" onchange="loadPhoto(${i},this)">
+    `;
+    slot.addEventListener('click', () => {
+      if (!photoData[i]) slot.querySelector('input[type=file]').click();
+    });
+    grid.appendChild(slot);
+
+    const label = document.createElement('input');
+    label.type = 'text';
+    label.className = 'photo-label-input';
+    label.placeholder = `コメント`;
+    label.id = `photo-label-${i}`;
+    grid.appendChild(label);
+  }
+}
+
+function loadPhoto(idx, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    photoData[idx] = e.target.result;
+    const slot = document.querySelector(`.photo-slot[data-idx="${idx}"]`);
+    let img = slot.querySelector('img');
+    if (!img) { img = document.createElement('img'); slot.appendChild(img); }
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto(idx, e) {
+  e.stopPropagation();
+  delete photoData[idx];
+  const slot = document.querySelector(`.photo-slot[data-idx="${idx}"]`);
+  const img = slot.querySelector('img');
+  if (img) img.remove();
+}
+
+// ===== CHECKLIST =====
+function toggleCheck(el) {
+  el.classList.toggle('checked', el.querySelector('input').checked);
+}
+
+// ===== STATUS =====
+let currentStatus = '';
+function setStatus(val, btn) {
+  currentStatus = val;
+  document.querySelectorAll('.status-btn').forEach(b => {
+    b.classList.remove('sel-complete','sel-partial','sel-followup','sel-estimate');
+  });
+  btn.classList.add('sel-' + val);
+}
+
+// ===== PARTS TABLE =====
+function addRow() {
+  const tbody = document.getElementById('parts-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" placeholder="品名"></td>
+    <td><input type="text" placeholder="型番"></td>
+    <td><input type="number" min="1" value="1" style="text-align:center"></td>
+    <td><input type="number" min="0" placeholder="0"></td>
+    <td><button class="btn-del-row" onclick="delRow(this)">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function delRow(btn) {
+  btn.closest('tr').remove();
+}
+
+// ===== GET PARTS =====
+function getParts() {
+  const rows = document.querySelectorAll('#parts-body tr');
+  return Array.from(rows).map(tr => {
+    const inputs = tr.querySelectorAll('input');
+    return {
+      name: inputs[0].value,
+      model: inputs[1].value,
+      qty: inputs[2].value,
+      price: inputs[3].value
+    };
+  }).filter(r => r.name);
+}
+
+// ===== GET CHECKS =====
+function getChecks() {
+  return Array.from(document.querySelectorAll('#checklist input:checked')).map(c =>
+    c.nextElementSibling.textContent
+  );
+}
+
+// ===== SAVE =====
+function saveReport() {
+  const d = v => document.getElementById(v)?.value || '';
+
+  if (!d('f-date') || !d('f-client')) {
+    alert('作業日と顧客名は必須です');
+    return;
+  }
+
+  const photos = {};
+  for (let i = 0; i < 8; i++) {
+    if (photoData[i]) {
+      photos[i] = {
+        data: photoData[i],
+        label: document.getElementById(`photo-label-${i}`)?.value || ''
+      };
+    }
+  }
+
+  const report = {
+    id: Date.now(),
+    date: d('f-date'),
+    start: d('f-start'),
+    end: d('f-end'),
+    address: d('f-address'),
+    staff: d('f-staff'),
+    client: d('f-client'),
+    contact: d('f-contact'),
+    phone: d('f-phone'),
+    facility: d('f-facility'),
+    equipType: d('f-equip-type'),
+    maker: d('f-maker'),
+    model: d('f-model'),
+    year: d('f-year'),
+    location: d('f-location'),
+    units: d('f-units'),
+    workType: d('f-work-type'),
+    checks: getChecks(),
+    detail: d('f-detail'),
+    parts: getParts(),
+    status: currentStatus,
+    next: d('f-next'),
+    nextWork: d('f-next-work'),
+    comment: d('f-comment'),
+    photos
+  };
+
+  reports.unshift(report);
+  localStorage.setItem('diego_reports', JSON.stringify(reports));
+  alert('✅ 保存しました！');
+  clearForm();
+}
+
+// ===== CLEAR =====
+function clearForm() {
+  ['f-date','f-start','f-end','f-address','f-staff','f-client','f-contact','f-phone',
+   'f-equip-type','f-maker','f-model','f-year','f-location','f-units','f-work-type',
+   'f-detail','f-next','f-next-work','f-comment'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('f-facility').value = '';
+  document.querySelectorAll('#checklist input').forEach(c => {
+    c.checked = false;
+    c.closest('.check-item').classList.remove('checked');
+  });
+  document.querySelectorAll('.status-btn').forEach(b =>
+    b.classList.remove('sel-complete','sel-partial','sel-followup','sel-estimate'));
+  currentStatus = '';
+  Object.keys(photoData).forEach(k => delete photoData[k]);
+  document.getElementById('parts-body').innerHTML = `
+    <tr>
+      <td><input type="text" placeholder="例：エアフィルター"></td>
+      <td><input type="text" placeholder="型番"></td>
+      <td><input type="number" min="1" value="1" style="text-align:center"></td>
+      <td><input type="number" min="0" placeholder="0"></td>
+      <td><button class="btn-del-row" onclick="delRow(this)">✕</button></td>
+    </tr>`;
+  initPhotoGrid();
+}
+
+// ===== HISTORY =====
+function renderHistory() {
+  const txt = document.getElementById('search-text').value.toLowerCase();
+  const st = document.getElementById('search-status').value;
+
+  let filtered = reports.filter(r => {
+    const matchTxt = !txt || [r.client,r.address,r.detail,r.workType,r.equipType]
+      .join(' ').toLowerCase().includes(txt);
+    const matchSt = !st || r.status === st;
+    return matchTxt && matchSt;
+  });
+
+  document.getElementById('history-count').textContent = `${filtered.length}件`;
+
+  const list = document.getElementById('history-list');
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">報告書がありません</div>
+      <div class="empty-sub">条件を変えるか、新規作成してください</div>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(r => {
+    const badge = r.status ? `<span class="badge ${statusMap[r.status]?.cls||''}">${statusMap[r.status]?.label||r.status}</span>` : '';
+    return `
+      <div class="report-card" onclick="openReport(${r.id})">
+        <div class="report-card-main">
+          <div class="report-card-title">${r.client || '（顧客名未入力）'}</div>
+          <div class="report-card-meta">
+            <span>📅 ${r.date}</span>
+            <span>📍 ${r.address||'—'}</span>
+            <span>🔧 ${r.workType||'—'}</span>
+            <span>⚙️ ${r.equipType||'—'}</span>
+          </div>
+        </div>
+        ${badge}
+      </div>`;
+  }).join('');
+}
+
+// ===== CUSTOMER =====
+function renderCustomer() {
+  const map = {};
+  reports.forEach(r => {
+    if (!r.client) return;
+    if (!map[r.client]) map[r.client] = { reports: [], phone: r.phone, facility: r.facility };
+    map[r.client].reports.push(r);
+  });
+
+  const wrap = document.getElementById('customer-grid-wrap');
+  if (!Object.keys(map).length) {
+    wrap.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">🏢</div>
+      <div class="empty-title">顧客データがありません</div>
+      <div class="empty-sub">報告書を保存すると自動的に登録されます</div>
+    </div>`;
+    return;
+  }
+
+  wrap.innerHTML = `<div class="customer-grid">${Object.entries(map).map(([name, data]) => {
+    const last = data.reports[0];
+    return `
+      <div class="customer-card" onclick="filterCustomer('${name.replace(/'/g,"\\'")}')">
+        <div class="customer-card-name">🏢 ${name}</div>
+        <div class="customer-card-info">
+          ${data.facility ? `施設種別：${data.facility}<br>` : ''}
+          ${data.phone ? `TEL：${data.phone}<br>` : ''}
+          最終作業：${last.date}<br>
+          機器：${last.equipType||'—'}
+        </div>
+        <div class="customer-card-count">作業実績 ${data.reports.length}件 →</div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+function filterCustomer(name) {
+  showPage('history');
+  document.getElementById('search-text').value = name;
+  renderHistory();
+}
+
+// ===== MODAL =====
+function openReport(id) {
+  const r = reports.find(x => x.id === id);
+  if (!r) return;
+  currentModalId = id;
+  document.getElementById('modal-title').textContent = `${r.client} ／ ${r.date}`;
+
+  const badge = r.status ? `<span class="badge ${statusMap[r.status]?.cls||''}">${statusMap[r.status]?.label||r.status}</span>` : '';
+
+  const rows = [
+    ['作業日時', `${r.date}　${r.start||''}〜${r.end||''}`],
+    ['現場住所', r.address],
+    ['担当者（自社）', r.staff],
+    ['顧客名', r.client],
+    ['ご担当者', r.contact],
+    ['電話番号', r.phone],
+    ['施設種別', r.facility],
+    ['機器種別', r.equipType],
+    ['メーカー', r.maker],
+    ['型番', r.model],
+    ['製造・設置年', r.year],
+    ['設置場所', r.location],
+    ['台数', r.units ? r.units + '台' : ''],
+    ['作業種別', r.workType],
+    ['確認・実施項目', r.checks?.join('　/　') || ''],
+    ['作業詳細', r.detail],
+    ['作業ステータス', badge],
+    ['次回点検推奨', r.next],
+    ['次回推奨作業', r.nextWork],
+    ['お客様コメント', r.comment],
+  ].filter(([,v]) => v).map(([label, val]) => `
+    <div class="detail-row">
+      <div class="detail-label">${label}</div>
+      <div class="detail-value">${val}</div>
+    </div>`).join('');
+
+  const partsHtml = r.parts?.length ? `
+    <div class="detail-row">
+      <div class="detail-label">使用部品</div>
+      <div class="detail-value">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <tr style="color:var(--text3);font-size:11px;border-bottom:1px solid var(--border)">
+            <th style="text-align:left;padding:4px 0">品名</th>
+            <th style="text-align:left;padding:4px 6px">型番</th>
+            <th style="text-align:center;padding:4px 6px">数量</th>
+            <th style="text-align:right;padding:4px 0">単価</th>
+          </tr>
+          ${r.parts.map(p => `
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:6px 0">${p.name}</td>
+              <td style="padding:6px">${p.model||'—'}</td>
+              <td style="padding:6px;text-align:center">${p.qty}</td>
+              <td style="padding:6px 0;text-align:right">${p.price ? '¥'+Number(p.price).toLocaleString() : '—'}</td>
+            </tr>`).join('')}
+        </table>
+      </div>
+    </div>` : '';
+
+  const photoKeys = Object.keys(r.photos || {});
+  const photosHtml = photoKeys.length ? `
+    <div class="detail-row">
+      <div class="detail-label">現場写真</div>
+      <div class="detail-value">
+        <div class="detail-photos">
+          ${photoKeys.map(k => `
+            <div class="detail-photo-wrap">
+              <img src="${r.photos[k].data}" alt="photo">
+              ${r.photos[k].label ? `<div class="detail-photo-label">${r.photos[k].label}</div>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>` : '';
+
+  document.getElementById('modal-body').innerHTML = rows + partsHtml + photosHtml;
+  document.getElementById('modal-backdrop').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-backdrop'))
+    document.getElementById('modal-backdrop').classList.remove('open');
+}
+
+function deleteReport() {
+  if (!confirm('この報告書を削除しますか？')) return;
+  reports = reports.filter(r => r.id !== currentModalId);
+  localStorage.setItem('diego_reports', JSON.stringify(reports));
+  document.getElementById('modal-backdrop').classList.remove('open');
+  renderHistory();
+  renderCustomer();
+}
+
+function printModal() {
+  const r = reports.find(x => x.id === currentModalId);
+  if (!r) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+  <title>作業報告書 - ${r.client} ${r.date}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Noto Sans JP',sans-serif;padding:20px;color:#1c1a18;font-size:13px}
+    h1{font-size:18px;color:#1a4a6b;margin-bottom:2px}
+    .sub{font-size:11px;color:#888;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #1a4a6b}
+    .row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #ddd}
+    .lbl{font-size:10px;font-weight:700;text-transform:uppercase;color:#888;min-width:120px}
+    .val{flex:1}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th{background:#f0f0f0;padding:4px 8px;text-align:left;font-size:10px}
+    td{padding:5px 8px;border-bottom:1px solid #eee}
+    .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+    .photos img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #ddd;border-radius:4px}
+  </style></head><body>
+  <h1>合同会社DIEGO 作業報告書</h1>
+  <div class="sub">業務用エアコン・EcoCute 保守・修繕・交換　｜　静岡県西部・愛知県対応</div>
+  ${document.getElementById('modal-body').innerHTML.replace(/class="detail-row"/g,'class="row"').replace(/class="detail-label"/g,'class="lbl"').replace(/class="detail-value"/g,'class="val"').replace(/class="detail-photos"/g,'class="photos"')}
+  </body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 500);
+}
+
+// ===== NAV =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab')[['new','history','customer'].indexOf(name)].classList.add('active');
+  if (name === 'history') renderHistory();
+  if (name === 'customer') renderCustomer();
+}
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded', () => {
+  // Set today's date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-date').value = today;
+  initPhotoGrid();
+});
+</script>
+</body>
+</html>
